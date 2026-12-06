@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portofolio Muhammad Fauzi Wibowo (Zifzi) - Siswa Pengembangan Gim, 3D Vehicle Modeling, dan Kreatif Teknis.">
+    <title>Portofolio | Muhammad Fauzi Wibowo (Zifzi)</title>
+
+    <!-- Ikon FontAwesome & Font Google -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Stylesheet Utama -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- =========================================================
+         0. PRELOADER PERSENTASE (0 -> 100)
+         ========================================================= -->
+    <div id="cyber-preloader" class="preloader-overlay" aria-hidden="true">
+        <div class="preloader-inner hud-step-panel">
+            <span class="preloader-tag">// BOOTING_MECHA_HUD_OS</span>
+            <div class="preloader-counter" id="preloader-count">0</div>
+            <div class="preloader-bar"><div class="preloader-fill" id="preloader-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         1. NAVBAR STICKY DI ATAS + HERO 1 LAYAR
+         ========================================================= -->
+    <nav class="navbar" aria-label="Navigasi Utama">
+            <a href="#top" class="nav-brand" aria-label="Beranda Zifzi">
+                <span class="brand-bracket">[</span> ZIFZI // MFW <span class="brand-bracket">]</span>
+            </a>
+
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka Menu Navigasi">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+
+            <div class="nav-links" id="nav-menu">
+                <a href="#profil">Profil</a>
+                <a href="#cv">CV</a>
+                <a href="#proyek">Proyek</a>
+                <a href="#sertifikat">Sertifikat</a>
+                <a href="#prestasi">Prestasi</a>
+                <a href="#kontak">Kontak</a>
+            </div>
+
+            <!-- Toggle Mode Gelap / Terang -->
+            <div class="nav-controls">
+                <label class="theme-switch" title="Ganti Mode Gelap / Terang">
+                    <input type="checkbox" id="dark-mode-toggle" aria-label="Toggle Mode Gelap/Terang">
+                    <span class="slider"></span>
+                </label>
+            </div>
+    </nav>
+  
+    <header class="site-header" id="top">
+        <!-- Navbar Utama: Tetap di atas tanpa tertutup konten -->
+        
+
+        <!-- Bagian Hero Utama -->
+        <section class="hero-section" aria-labelledby="hero-title">
+            <div class="hero-grid">
+                <!-- Kolom Kiri: Identitas Utama & Tombol Aksi -->
+                <div class="header-content">
+                    <div class="hud-top-bar">
+                        <div class="hero-quote-pill" id="hero-brand">[ ZIFZI // PORTFOLIO SYSTEM ]</div>
+                    </div>
+
+                    <h1 id="hero-title">Muhammad Fauzi Wibowo</h1>
+                    <p class="hero-tagline" id="hero-tagline">Siswa Pengembangan Gim · 3D Vehicle Modeling &amp; Kreatif Teknis</p>
+
+                    <div class="hero-actions">
+                        <a href="#proyek" class="btn btn-primary"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Lihat Proyek</a>
+                        <a href="#cv" class="btn btn-secondary"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> CV</a>
+                        <a href="#kontak" class="btn btn-outline">Kontak</a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Kartu Profil AuraLys Concept + Bingkai Mecha Sci-Fi -->
+                <div class="hero-card-stage">
+                    <article class="id-holo-card auralys-mecha-card" id="hero-tilt-card" aria-label="Kartu Profil Musik & Identitas Zifzi">
+                        <!-- Lapisan kilau kaca otomatis mengalir natural -->
+                        <div class="card-gloss-sheen" id="card-gloss-sheen" aria-hidden="true"></div>
+
+                        <!-- Header Kartu: Kiri Atas "Zifzi" + Indikator Status -->
+                        <div class="auralys-card-top">
+                            <span class="auralys-brand-tag" id="card-top-brand">Zifzi</span>
+                            <span class="id-status-dot" id="card-music-status">● READY</span>
+                        </div>
+
+                        <!-- Slot Foto / Artwork dengan Potongan Sudut Serasi -->
+                        <div class="profile-photo-frame" id="hero-photo-frame">
+                            <img id="hero-profile-img" alt="Foto Profil Fauzi (Zifzi)" hidden>
+                            <div class="photo-placeholder" id="hero-photo-placeholder">
+                                <i class="fa-solid fa-user-astronaut" aria-hidden="true"></i>
+                                <span>[Placeholder Foto / Cover]</span>
+                                <small>Atur di PORTFOLIO_CONFIG.profile.photoSrc</small>
+                            </div>
+                        </div>
+
+                        <!-- Info di Bawah Foto: Nama Fauzi + Lagu + Tombol Like -->
+                        <div class="auralys-meta-row">
+                            <div class="auralys-track-info">
+                                <h2 class="id-card-name" id="card-display-name">Fauzi</h2>
+                                <p class="auralys-song-title" id="card-song-title">[Placeholder Judul Lagu]</p>
+                                <p class="auralys-song-artist" id="card-song-artist">[Placeholder Artis / Mood]</p>
+                            </div>
+
+                            <!-- Tombol Like Interaktif -->
+                            <button type="button"
+                                    class="auralys-like-btn"
+                                    id="card-like-btn"
+                                    aria-pressed="false"
+                                    aria-label="Sukai kartu profil">
+                                <i class="fa-regular fa-heart" id="card-like-icon" aria-hidden="true"></i>
+                                <span id="card-like-count">0</span>
+                            </button>
+                        </div>
+
+                        <!-- Kontrol Musik (Prev / Play-Pause / Next) -->
+                        <div class="auralys-controls" data-no-tilt="true">
+                            <button type="button" class="auralys-ctrl-btn" id="card-prev-btn" aria-label="Mundur durasi atau lagu sebelumnya" title="Prev / -10s">
+                                <i class="fa-solid fa-backward-step" aria-hidden="true"></i>
+                            </button>
+
+                            <button type="button" class="auralys-play-btn" id="card-play-btn" aria-pressed="false" aria-label="Putar atau jeda musik">
+                                <i class="fa-solid fa-play" id="card-play-icon" aria-hidden="true"></i>
+                                <span id="card-play-label">Play</span>
+                            </button>
+
+                            <button type="button" class="auralys-ctrl-btn" id="card-next-btn" aria-label="Maju durasi atau lagu berikutnya" title="Next / +10s">
+                                <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </header>
+
+    <!-- Ornamen Diagonal Dekoratif Kuning-Hitam -->
+    <div class="hazard-decor-strip" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         2. KONTEN UTAMA (PROFIL, CV, PROYEK, SERTIFIKAT, PRESTASI)
+         ========================================================= -->
+    <main id="main-content">
+
+        <!-- SEC_01: PROFIL + BIODATA + LANYARD BOLAK-BALIK + PETA SKILL -->
+        <section id="profil" class="portfolio-section reveal-section hud-section-shell" aria-labelledby="heading-profil">
+            <div class="hud-section-header-meta">
+                <span class="cyber-badge">// SEC_01 // PROFILE_ARCHIVE</span>
+                <span class="hud-section-tab" aria-hidden="true">SYS_01 // PROFILE</span>
+            </div>
+
+            <div class="about-split-layout">
+                <!-- Kolom Biodata & Ringkasan -->
+                <div class="about-main-col">
+                    <h2 id="heading-profil">Profil &amp; Biodata</h2>
+                    <h3 class="greeting" id="profile-greeting">Halo! Saya Fauzi (Zifzi)</h3>
+                    <div class="home-bio" id="profile-bio"></div>
+
+                    <div class="profile-metrics" id="profile-metrics">
+                        <div class="metric-item">
+                            <strong id="metric-projects">4+</strong>
+                            <span>Slot Proyek</span>
+                        </div>
+                        <div class="metric-item">
+                            <strong id="metric-grade">XI</strong>
+                            <span>Pengembangan Gim</span>
+                        </div>
+                        <div class="metric-item">
+                            <strong id="metric-focus">3D &amp; Dev</strong>
+                            <span>Fokus Eksplorasi</span>
+                        </div>
+                    </div>
+
+                    <dl class="biodata-grid" id="profile-biodata">
+                        <div class="biodata-item">
+                            <dt>Nama Lengkap</dt>
+                            <dd id="bio-fullname">Muhammad Fauzi Wibowo</dd>
+                        </div>
+                        <div class="biodata-item">
+                            <dt>Panggilan / Handle</dt>
+                            <dd id="bio-nickname">Fauzi / Zifzi</dd>
+                        </div>
+                        <div class="biodata-item">
+                            <dt>Pendidikan Saat Ini</dt>
+                            <dd id="bio-education">Kelas XI — Pengembangan Gim, SMKN 1 Nganjuk</dd>
+                        </div>
+                        <div class="biodata-item">
+                            <dt>Domisili</dt>
+                            <dd id="bio-location">Kertosono, Nganjuk</dd>
+                        </div>
+                        <div class="biodata-item">
+                            <dt>Peran Aktif</dt>
+                            <dd id="bio-role">Ketua Kelas XI-PGIM2</dd>
+                        </div>
+                        <div class="biodata-item">
+                            <dt>Status</dt>
+                            <dd id="bio-status">Terbuka untuk PKL / Kolaborasi Proyek</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- Kolom Lanyard Gantung Dinamis (Tarik & Lepas = Melar, Ayun & Flip ke Sisi Balik) -->
+                <aside class="lanyard-stage" id="lanyard-stage" aria-label="Kartu Lanyard Identitas Dinamis">
+                    <div class="lanyard-rig" id="lanyard-rig">
+                        <div class="lanyard-strap" id="lanyard-strap" aria-hidden="true"></div>
+                        <div class="lanyard-hook" id="lanyard-hook" aria-hidden="true"></div>
+
+                        <div class="lanyard-flip-scene" id="lanyard-flip-scene">
+                            <div class="lanyard-flip-inner" id="lanyard-card">
+                                <!-- SISI DEPAN -->
+                                <figure class="lanyard-face lanyard-front">
+                                    <span class="lanyard-side-cutout lanyard-cutout-left" aria-hidden="true"></span>
+                                    <span class="lanyard-side-cutout lanyard-cutout-right" aria-hidden="true"></span>
+                                    <span class="lanyard-blue-bar lanyard-blue-left" aria-hidden="true"></span>
+                                    <span class="lanyard-blue-bar lanyard-blue-right" aria-hidden="true"></span>
+
+                                    <div class="lanyard-photo-stage">
+                                        <div class="lanyard-photo-frame">
+                                            <img id="lanyard-profile-img" src="profile.jpg" alt="Foto Fauzi" hidden>
+                                            <div class="lanyard-photo-fallback" id="lanyard-photo-placeholder">
+                                                <i class="fa-solid fa-user" aria-hidden="true"></i>
+                                                <span>FOTO</span>
+                                            </div>
+                                        </div>
+                                        <span class="lanyard-photo-notch-mask" aria-hidden="true"></span>
+                                        <span class="lanyard-yellow-trapezoid" aria-hidden="true"></span>
+                                    </div>
+
+                                    <figcaption class="lanyard-caption">
+                                        <strong class="lanyard-name-title">FAUZI</strong>
+                                        <span class="lanyard-role-sub">GAME DEV &bull; 3D ART</span>
+                                    </figcaption>
+
+                                    <span class="lanyard-bottom-cutout" aria-hidden="true"></span>
+                                </figure>
+
+                                <!-- SISI BELAKANG -->
+                                <div class="lanyard-face lanyard-back">
+                                    <span class="lanyard-side-cutout lanyard-cutout-left" aria-hidden="true"></span>
+                                    <span class="lanyard-side-cutout lanyard-cutout-right" aria-hidden="true"></span>
+                                    <span class="lanyard-blue-bar lanyard-blue-left" aria-hidden="true"></span>
+                                    <span class="lanyard-blue-bar lanyard-blue-right" aria-hidden="true"></span>
+
+                                    <div class="lanyard-back-header">
+                                        <span class="lanyard-back-tag">BARCODE PASS</span>
+                                        <span class="lanyard-back-handle" id="lanyard-ig-handle-text">@zifzi_</span>
+                                    </div>
+
+                                    <div class="lanyard-barcode-frame">
+                                        <div class="lanyard-barcode-box" id="lanyard-barcode-box">
+                                            <img id="lanyard-barcode-img" alt="Barcode Fauzi" hidden>
+                                            <div class="lanyard-barcode-fallback" id="lanyard-barcode-placeholder">
+                                                <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+                                                <span>BARCODE</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button type="button"
+                                            id="lanyard-preview-barcode-btn"
+                                            class="lanyard-preview-btn">
+                                        <i class="fa-solid fa-expand" aria-hidden="true"></i> LIHAT PREVIEW BARCODE
+                                    </button>
+
+                                    <span class="lanyard-bottom-cutout" aria-hidden="true"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="lanyard-hint">Tarik ke bawah lalu lepas untuk membalik kartu</p>
+                </aside>
+            </div>
+
+            <!-- Peta Kemampuan & Tools -->
+            <div class="skills-wrapper" aria-labelledby="heading-skills">
+                <h3 id="heading-skills">Tools, Teknologi &amp; Kemampuan</h3>
+                <div class="skills-grid" id="skills-container"></div>
+            </div>
+        </section>
+
+        <!-- SEC_02: CURRICULUM VITAE -->
+        <section id="cv" class="portfolio-section reveal-section hud-section-shell" aria-labelledby="heading-cv">
+            <div class="hud-section-header-meta">
+                <span class="cyber-badge">// SEC_02 // CURRICULUM_VITAE</span>
+                <span class="hud-section-tab" aria-hidden="true">SYS_02 // DATA_CV</span>
+            </div>
+
+            <div class="section-header-bar">
+                <div>
+                    <h2 id="heading-cv">Curriculum Vitae</h2>
+                    <p class="section-subtitle">Ringkasan riwayat pendidikan, peran, dan kompetensi terstruktur.</p>
+                </div>
+                <div class="section-actions no-print">
+                    <button type="button" class="btn btn-primary" id="btn-print-cv">
+                        <i class="fa-solid fa-print" aria-hidden="true"></i> Cetak / Simpan PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="cv-document" id="cv-document">
+                <header class="cv-header">
+                    <h3 id="cv-name">Muhammad Fauzi Wibowo</h3>
+                    <p id="cv-headline">Siswa Pengembangan Gim — SMKN 1 Nganjuk | Kertosono, Nganjuk</p>
+                    <p id="cv-contact-line">[Placeholder Kontak CV: WhatsApp · GitHub · Instagram]</p>
+                </header>
+
+                <section class="cv-block" aria-labelledby="cv-summary-title">
+                    <h4 id="cv-summary-title">Ringkasan Profil</h4>
+                    <p id="cv-summary-text"></p>
+                </section>
+
+                <section class="cv-block" aria-labelledby="cv-edu-title">
+                    <h4 id="cv-edu-title">Riwayat Pendidikan</h4>
+                    <ol class="cv-timeline" id="cv-education-list"></ol>
+                </section>
+
+                <section class="cv-block" aria-labelledby="cv-exp-title">
+                    <h4 id="cv-exp-title">Pengalaman Organisasi &amp; Peran</h4>
+                    <ul class="cv-list" id="cv-experience-list"></ul>
+                </section>
+
+                <section class="cv-block" aria-labelledby="cv-proj-title">
+                    <h4 id="cv-proj-title">Proyek &amp; Praktik Relevan</h4>
+                    <ul class="cv-list" id="cv-projects-list"></ul>
+                </section>
+
+                <section class="cv-block" aria-labelledby="cv-skill-title">
+                    <h4 id="cv-skill-title">Keahlian &amp; Bahasa</h4>
+                    <ul class="cv-list" id="cv-skills-list"></ul>
+                </section>
+            </div>
+        </section>
+
+        <!-- SEC_03: ETALASE PROYEK -->
+        <section id="proyek" class="portfolio-section reveal-section hud-section-shell" aria-labelledby="heading-proyek">
+            <div class="hud-section-header-meta">
+                <span class="cyber-badge">// SEC_03 // PROJECT_SHOWCASE</span>
+                <span class="hud-section-tab" aria-hidden="true">SYS_03 // PROJECTS</span>
+            </div>
+
+            <h2 id="heading-proyek">Etalase Proyek</h2>
+            <p class="section-subtitle">Kumpulan karya, prototipe, dan eksperimen dengan status progres dinamis.</p>
+
+            <div class="showcase-controls" role="region" aria-label="Filter Etalase Proyek">
+                <div class="filter-group" id="project-category-filters" role="group" aria-label="Filter Kategori Proyek">
+                    <button type="button" class="filter-btn active" data-filter-category="all">Semua Kategori</button>
+                </div>
+
+                <div class="filter-group" id="project-status-filters" role="group" aria-label="Filter Status Proyek">
+                    <button type="button" class="filter-btn active" data-filter-status="all">Semua Status</button>
+                </div>
+
+                <div class="search-box">
+                    <label for="project-search" class="visually-hidden">Cari Proyek</label>
+                    <input type="search" id="project-search" placeholder="Cari judul atau teknologi proyek...">
+                </div>
+            </div>
+
+            <div class="showcase-stage">
+                <div class="slider-viewport">
+                    <button type="button" class="nav-arrow prev-btn" aria-label="Proyek Sebelumnya"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                    <div class="proyek-container" id="projects-container" aria-live="polite"></div>
+                    <button type="button" class="nav-arrow next-btn" aria-label="Proyek Berikutnya"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                </div>
+
+                <div class="empty-state" id="projects-empty" hidden>
+                    <p>[Tidak ada proyek yang cocok dengan filter atau belum ada data proyek ditambahkan.]</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEC_04: ETALASE SERTIFIKAT -->
+        <section id="sertifikat" class="portfolio-section reveal-section hud-section-shell" aria-labelledby="heading-sertifikat">
+            <div class="hud-section-header-meta">
+                <span class="cyber-badge">// SEC_04 // CERTIFICATES_VAULT</span>
+                <span class="hud-section-tab" aria-hidden="true">SYS_04 // CERTS</span>
+            </div>
+
+            <h2 id="heading-sertifikat">Etalase Sertifikat</h2>
+            <p class="section-subtitle">Dokumentasi sertifikat kompetensi, pelatihan, dan kegiatan.</p>
+
+            <div class="showcase-controls" role="region" aria-label="Filter Etalase Sertifikat">
+                <div class="filter-group" id="certificate-category-filters" role="group" aria-label="Filter Kategori Sertifikat">
+                    <button type="button" class="filter-btn active" data-filter-cert="all">Semua Jenis</button>
+                </div>
+                <div class="search-box">
+                    <label for="certificate-search" class="visually-hidden">Cari Sertifikat</label>
+                    <input type="search" id="certificate-search" placeholder="Cari sertifikat atau penyelenggara...">
+                </div>
+            </div>
+
+            <div class="showcase-stage">
+                <div class="cards-grid" id="certificates-container" aria-live="polite"></div>
+
+                <div class="empty-state" id="certificates-empty" hidden>
+                    <p>[Slot sertifikat kosong — tambahkan item sertifikat pada konfigurasi data.]</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEC_05: ETALASE PRESTASI -->
+        <section id="prestasi" class="portfolio-section reveal-section hud-section-shell" aria-labelledby="heading-prestasi">
+            <div class="hud-section-header-meta">
+                <span class="cyber-badge">// SEC_05 // ACHIEVEMENTS_LOG</span>
+                <span class="hud-section-tab" aria-hidden="true">SYS_05 // AWARDS</span>
+            </div>
+
+            <h2 id="heading-prestasi">Etalase Prestasi</h2>
+            <p class="section-subtitle">Rekam jejak pencapaian akademik, kompetisi, dan penghargaan.</p>
+
+            <div class="showcase-controls" role="region" aria-label="Filter Etalase Prestasi">
+                <div class="filter-group" id="achievement-category-filters" role="group" aria-label="Filter Kategori Prestasi">
+                    <button type="button" class="filter-btn active" data-filter-ach="all">Semua Kategori</button>
+                </div>
+                <div class="search-box">
+                    <label for="achievement-search" class="visually-hidden">Cari Prestasi</label>
+                    <input type="search" id="achievement-search" placeholder="Cari nama ajang atau capaian...">
+                </div>
+            </div>
+
+            <div class="showcase-stage">
+                <div class="cards-grid" id="achievements-container" aria-live="polite"></div>
+
+                <div class="empty-state" id="achievements-empty" hidden>
+                    <p>[Slot prestasi kosong — tambahkan item prestasi pada konfigurasi data.]</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         3. KONTAK & FOOTER RAMPING
+         ========================================================= -->
+    <div class="contact-footer-zone">
+        <div class="interactive-stripes-container" aria-hidden="true">
+            <div class="footer-stripes"></div>
+            <div class="footer-stripes"></div>
+            <div class="footer-stripes"></div>
+        </div>
+
+        <section id="kontak" class="portfolio-section reveal-section hud-section-shell" aria-labelledby="heading-kontak">
+            <div class="hud-section-header-meta">
+                <span class="cyber-badge">// SEC_06 // COMMUNICATIONS</span>
+                <span class="hud-section-tab" aria-hidden="true">SYS_06 // COMMS</span>
+            </div>
+
+            <h2 id="heading-kontak">Kontak &amp; Kolaborasi</h2>
+            <p class="section-subtitle">Kirim pesan lewat form di atas, lalu klik kanal kontak yang berjejer di bawah.</p>
+
+            <!-- Form Kirim Pesan -->
+            <form class="contact-form" id="contact-form" novalidate aria-labelledby="form-heading">
+                <h3 id="form-heading">Kirim Pesan</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sender-name">Nama Pengirim</label>
+                        <input type="text" id="sender-name" name="name" placeholder="Masukkan nama Anda" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sender-contact">Email / WhatsApp</label>
+                        <input type="text" id="sender-contact" name="contact" placeholder="Contoh: nama@email.com atau 08xxx" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="sender-topic">Keperluan</label>
+                    <select id="sender-topic" name="topic">
+                        <option value="pkl">Informasi PKL / Magang</option>
+                        <option value="kolaborasi">Kolaborasi Proyek</option>
+                        <option value="diskusi">Diskusi / Pertanyaan</option>
+                        <option value="lainnya">Lainnya</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="sender-message">Pesan</label>
+                    <textarea id="sender-message" name="message" rows="3" placeholder="Tulis pesan atau detail keperluan Anda..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Kirim Pesan
+                </button>
+
+                <div class="form-feedback-box" id="contact-feedback-box" hidden role="status" aria-live="polite">
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <span id="contact-feedback"></span>
+                </div>
+            </form>
+
+            <!-- Kanal Kontak Cepat (Direct WA / GitHub / IG) -->
+            <div class="contact-row-container" id="contact-channels-container" aria-label="Kanal Kontak Cepat"></div>
+        </section>
+
+        <!-- Footer Ramping -->
+        <footer class="compact-footer">
+            <p>&copy; <span id="footer-year">2026</span> Muhammad Fauzi Wibowo · Kertosono, Nganjuk</p>
+        </footer>
+    </div>
+
+    <!-- =========================================================
+         4. MODAL DETAIL UNIVERSAL
+         ========================================================= -->
+    <dialog id="detail-modal" class="portfolio-modal" aria-labelledby="modal-title">
+        <article class="modal-box">
+            <header class="modal-header">
+                <div>
+                    <span class="badge-category" id="modal-badge">[Kategori]</span>
+                    <h3 id="modal-title">[Judul Detail]</h3>
+                </div>
+                <button type="button" class="modal-close" id="modal-close" aria-label="Tutup Jendela Detail">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </header>
+            <div class="modal-body" id="modal-body"></div>
+        </article>
+    </dialog>
+
+    <!-- Penampung YouTube IFrame Player API -->
+    <div id="yt-music-player-host" aria-hidden="true" style="position:fixed;width:160px;height:90px;bottom:12px;right:12px;opacity:0.01;pointer-events:none;z-index:-1;overflow:hidden;"></div>
+
+    <!-- Script Utama -->
+    <script src="script.js"></script>
+</body>
+</html>
