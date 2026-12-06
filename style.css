@@ -509,8 +509,8 @@ header h1 {
     max-width: 372px;
     background: var(--bg-surface);
     color: var(--text-main);
-    border-top: var(--outline-w) solid var(--accent-blue);
-    border-bottom: var(--outline-w) solid var(--accent-yellow);
+    border-top: var(--outline-w) solid var(--accent-yellow);
+    border-bottom: var(--outline-w) solid var(--accent-blue);
     border-right: var(--outline-w) solid var(--accent-yellow);
     border-left: var(--outline-w) solid var(--accent-blue);
     clip-path: var(--clip-hud-stepped);
